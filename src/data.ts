@@ -17,7 +17,7 @@ export const WHATSAPP_NUMBER = "919342650662";
  * of the same name, or point `src` at a different file in the public folder.
  */
 export const LOGO = {
-  src: "/logo.png",
+  src: `${import.meta.env.BASE_URL}logo.png`,
   alt: "Royal Designz logo",
 } as const;
 
@@ -25,7 +25,7 @@ export const LOGO = {
  * Use your own photos: drop the files into public/images, then write local("kurta-set.jpg")
  * wherever an image is needed below. Local files also avoid any cross-origin problems.
  */
-export const local = (file: string) => `/images/${file}`;
+export const local = (file: string) => `${import.meta.env.BASE_URL}images/${file}`;
 
 export const SITE = {
   name: "Royal Designz",

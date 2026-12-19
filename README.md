@@ -8,6 +8,10 @@ npm install && npm run dev
 
 Production build: `npm run build` (output in `dist/`).
 
+## Deploy to GitHub Pages
+
+The `main` branch is built and deployed automatically with GitHub Actions. In the repository's **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**. The Vite build is configured for the `/Royal_Designz/` project-site path.
+
 ## What to swap
 
 Everything you are likely to change lives in **`src/data.ts`**:
