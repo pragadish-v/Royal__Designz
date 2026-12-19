@@ -1,5 +1,10 @@
 # Royal Designz
 
+**Live site:** [Royal Designz Site](https://pragadish-v.github.io/Royal__Designz/)
+
+Single-page site for a men's bespoke clothing studio. ...
+# Royal Designz
+
 Single-page site for a men's bespoke clothing studio. Vite + React + TypeScript + Tailwind CSS, with framer-motion for animation and three.js for the signature gallery only.
 
 ```bash
