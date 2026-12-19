@@ -127,8 +127,8 @@ export const STYLES: StyleItem[] = [
   { id: "sherwani", name: "Sherwani", image: u(P.groomB, 800) },
   { id: "suits", name: "Suits", image: u(P.suitA, 800) },
   { id: "bandhgala", name: "Bandhgala", image: u(P.suitB, 800) },
-  { id: "kurta-sets", name: "Kurta sets", image: u(P.portrait, 800) },
-  { id: "indo-western", name: "Indo-western", image: u(P.suitC, 800) },
+  { id: "kurta-sets", name: "Kurta sets", image: u(P.clothesB, 800) },
+  { id: "indo-western", name: "Indo-western", image: u(P.portrait, 800) },
   { id: "groom-wear", name: "Groom wear", image: u(P.groomA, 800) },
 ];
 
