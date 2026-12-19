@@ -17,7 +17,7 @@ export const WHATSAPP_NUMBER = "919342650662";
  * of the same name, or point `src` at a different file in the public folder.
  */
 export const LOGO = {
-  src: `${import.meta.env.BASE_URL}logo.png`,
+  src: "/logo.png",
   alt: "Royal Designz logo",
 } as const;
 
@@ -25,7 +25,7 @@ export const LOGO = {
  * Use your own photos: drop the files into public/images, then write local("kurta-set.jpg")
  * wherever an image is needed below. Local files also avoid any cross-origin problems.
  */
-export const local = (file: string) => `${import.meta.env.BASE_URL}images/${file}`;
+export const local = (file: string) => `/images/${file}`;
 
 export const SITE = {
   name: "Royal Designz",
@@ -81,28 +81,36 @@ export const generalLink = waLink("Hello Royal Designz, I'd like to place a cust
 /* Images                                                              */
 /* ------------------------------------------------------------------ */
 
-const u = (id: string, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
+const u = (id: string, w = 1200) => {
+  if (id.startsWith("/") || id.startsWith("http")) {
+    return id;
+  }
+
+  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
+};
 
 /** A small pool of men's wear placeholders, reused by role below. */
 const P = {
-  suitA: "photo-1507679799987-c73779587ccf",
-  suitB: "photo-1594938298603-c8148c4dae35",
-  suitC: "photo-1617137968427-85924c800a22",
-  suitD: "photo-1593030761757-71fae45fa0e7",
-  suitE: "photo-1519085360753-af0119f7cbe7",
-  suitF: "photo-1516826957135-700dedea698c",
-  suitG: "photo-1621072156002-e2fccdc0b176",
-  suitH: "photo-1617127365659-c47fa864d8bc",
-  portrait: "photo-1507003211169-0a1dd7228f2d",
-  fashion: "photo-1560243563-062bfc001d68",
-  clothesA: "photo-1489987707025-afc232f7ea0f",
-  clothesB: "photo-1490114538077-0a7f8cb49891",
-  rack: "photo-1556905055-8f358a7a47b2",
+  suitA: "/images/suit-01.jpg",
+  suitB: "/images/suit-02.jpg",
+  suitC: "/images/suit-03.jpg",
+  suitD: "/images/suit-04.jpg",
+  suitE: "/images/suit-05.jpg",
+  suitF: "/images/suit-06.jpg",
+  suitG: "/images/suit-07.jpg",
+  suitH: "/images/suit-08.jpg",
+  portrait: "/images/indo-western-01.jpg",
+  fashion: "/images/indo-western-02.jpg",
+  clothesA: "/images/indo-western-03.jpg",
+  clothesB: "/images/kurta 01.jpg",
+
+  rack: "/images/kurta 02.jpg",
   atelier: "photo-1558769132-cb1aea458c5e",
-  store: "photo-1441984904996-e0b6ba687e04",
-  groomA: "photo-1583391733956-3750e0ff4e8b",
-  groomB: "photo-1582552938357-32b906df40cb",
-  tailor: "photo-1598808503746-f34c53b9323e",
+  store: "/images/Sherwani-02.jpg",
+
+  groomA: "/images/Sherwani-02.jpg",
+  groomB: "/images/Sherwani-01.jpg",
+  tailor: "/images/indo-western-01.jpg",
 } as const;
 
 export const HERO_IMAGE = u(P.atelier, 2200);
@@ -132,8 +140,8 @@ export const SIGNATURE: SignatureItem[] = [
   { id: "ivory-zari-sherwani", name: "Ivory zari sherwani", image: u(P.groomB, 900) },
   { id: "midnight-three-piece", name: "Midnight three-piece suit", image: u(P.suitA, 900) },
   { id: "black-bandhgala", name: "Black bandhgala", image: u(P.suitB, 900) },
-  { id: "chikankari-kurta-set", name: "Chikankari kurta set", image: u(P.portrait, 900) },
-  { id: "indo-western-jacket-set", name: "Indo-western jacket set", image: u(P.suitC, 900) },
+  { id: "chikankari-kurta-set", name: "Chikankari kurta set", image: u(P.suitC, 900) },
+  { id: "indo-western-jacket-set", name: "Indo-western jacket set", image: u(P.portrait, 900) },
   { id: "royal-groom-sherwani", name: "Royal groom sherwani", image: u(P.groomA, 900) },
 ];
 
@@ -202,7 +210,7 @@ export const SIZES = ["S", "M", "L", "XL", "XXL"] as const;
 
 export const FILM = {
   /** Swap for the real brand film (mp4). Placeholder sample clip for now. */
-  url: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+  url: "coat-video.mp4",
   poster: u(P.tailor, 1600),
 };
 
