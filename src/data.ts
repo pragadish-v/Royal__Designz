@@ -10,6 +10,8 @@
 /* Contact and links                                                   */
 /* ------------------------------------------------------------------ */
 
+const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 export const WHATSAPP_NUMBER = "919342650662";
 
 /**
@@ -17,7 +19,7 @@ export const WHATSAPP_NUMBER = "919342650662";
  * of the same name, or point `src` at a different file in the public folder.
  */
 export const LOGO = {
-  src: "/logo.png",
+  src: publicAsset("logo.png"),
   alt: "Royal Designz logo",
 } as const;
 
@@ -25,7 +27,7 @@ export const LOGO = {
  * Use your own photos: drop the files into public/images, then write local("kurta-set.jpg")
  * wherever an image is needed below. Local files also avoid any cross-origin problems.
  */
-export const local = (file: string) => `/images/${file}`;
+export const local = (file: string) => publicAsset(`images/${file}`);
 
 export const SITE = {
   name: "Royal Designz",
@@ -91,26 +93,26 @@ const u = (id: string, w = 1200) => {
 
 /** A small pool of men's wear placeholders, reused by role below. */
 const P = {
-  suitA: "/images/suit-01.jpg",
-  suitB: "/images/suit-02.jpg",
-  suitC: "/images/suit-03.jpg",
-  suitD: "/images/suit-04.jpg",
-  suitE: "/images/suit-05.jpg",
-  suitF: "/images/suit-06.jpg",
-  suitG: "/images/suit-07.jpg",
-  suitH: "/images/suit-08.jpg",
-  portrait: "/images/indo-western-01.jpg",
-  fashion: "/images/indo-western-02.jpg",
-  clothesA: "/images/indo-western-03.jpg",
-  clothesB: "/images/kurta 01.jpg",
+  suitA: local("suit-01.jpg"),
+  suitB: local("suit-02.jpg"),
+  suitC: local("suit-03.jpg"),
+  suitD: local("suit-04.jpg"),
+  suitE: local("suit-05.jpg"),
+  suitF: local("suit-06.jpg"),
+  suitG: local("suit-07.jpg"),
+  suitH: local("suit-08.png"),
+  portrait: local("indo-western-01.jpg"),
+  fashion: local("indo-western-02.jpg"),
+  clothesA: local("indo-western-03.jpg"),
+  clothesB: local("kurta 01.jpg"),
 
-  rack: "/images/kurta 02.jpg",
+  rack: local("kurta 02.jpg"),
   atelier: "photo-1558769132-cb1aea458c5e",
-  store: "/images/Sherwani-02.jpg",
+  store: local("Sherwani-02.jpg"),
 
-  groomA: "/images/Sherwani-02.jpg",
-  groomB: "/images/Sherwani-01.jpg",
-  tailor: "/images/indo-western-01.jpg",
+  groomA: local("Sherwani-02.jpg"),
+  groomB: local("Sherwani-01.jpg"),
+  tailor: local("indo-western-01.jpg"),
 } as const;
 
 export const HERO_IMAGE = u(P.atelier, 2200);
@@ -210,7 +212,7 @@ export const SIZES = ["S", "M", "L", "XL", "XXL"] as const;
 
 export const FILM = {
   /** Swap for the real brand film (mp4). Placeholder sample clip for now. */
-  url: "coat-video.mp4",
+  url: publicAsset("videos/coat-video.mp4"),
   poster: u(P.tailor, 1600),
 };
 
