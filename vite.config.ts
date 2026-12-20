@@ -3,7 +3,8 @@ import react from "@vitejs/plugin-react";
 import path from "node:path";
 
 export default defineConfig(({ mode }) => ({
-  base: mode === "development" ? "/" : "/Royal__Designz/",
+
+  base: process.env.VERCEL ? "/" : mode === "development" ? "/" : "/Royal__Designz/",
   plugins: [react()],
   resolve: {
     alias: {
