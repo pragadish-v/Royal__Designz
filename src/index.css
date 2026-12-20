@@ -141,21 +141,3 @@ h4 {
     animation: none !important;
   }
 }
-
-/* Idle sway on the rack: tiny, staggered, off for reduced motion */
-.hanger-sway {
-  animation: sway 7s ease-in-out infinite alternate;
-}
-@keyframes sway {
-  from {
-    transform: rotate(-0.7deg);
-  }
-  to {
-    transform: rotate(0.7deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hanger-sway {
-    animation: none !important;
-  }
-}

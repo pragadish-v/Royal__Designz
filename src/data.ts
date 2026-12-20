@@ -93,6 +93,7 @@ const u = (id: string, w = 1200) => {
 
 /** A small pool of men's wear placeholders, reused by role below. */
 const P = {
+  Hero: "photo-1558769132-cb1aea458c5e",
   suitA: local("suit-01.jpg"),
   suitB: local("suit-02.jpg"),
   suitC: local("suit-03.jpg"),
@@ -101,21 +102,23 @@ const P = {
   suitF: local("suit-06.jpg"),
   suitG: local("suit-07.jpg"),
   suitH: local("suit-08.png"),
-  portrait: local("indo-western-01.jpg"),
-  fashion: local("indo-western-02.jpg"),
-  clothesA: local("indo-western-03.jpg"),
-  clothesB: local("kurta 01.jpg"),
 
-  rack: local("kurta 02.jpg"),
-  atelier: "photo-1558769132-cb1aea458c5e",
-  store: local("Sherwani-02.jpg"),
+  indoA: local("indo-western-01.jpg"),
+  indoB: local("indo-western-02.jpg"),
+  indoC: local("indo-western-03.jpg"),
 
-  groomA: local("Sherwani-02.jpg"),
-  groomB: local("Sherwani-01.jpg"),
-  tailor: local("indo-western-01.jpg"),
+
+  kurtaA: local("kurta 01.jpg"),
+  kurtaB: local("kurta 02.jpg"),
+
+  SherwaniA: local("Sherwani-01.jpg"),
+  SherwaniB: local("Sherwani-02.jpg"),
+  groomA: local("Sherwani-03.jpg"),
+  groomB: local("Sherwani-04.jpg"),
+
 } as const;
 
-export const HERO_IMAGE = u(P.atelier, 2200);
+export const HERO_IMAGE = u(P.Hero, 2200);
 
 /* ------------------------------------------------------------------ */
 /* Six styles                                                          */
@@ -124,12 +127,12 @@ export const HERO_IMAGE = u(P.atelier, 2200);
 export type StyleItem = { id: string; name: string; image: string };
 
 export const STYLES: StyleItem[] = [
-  { id: "sherwani", name: "Sherwani", image: u(P.groomB, 800) },
+  { id: "sherwani", name: "Sherwani", image: u(P.SherwaniB, 800) },
   { id: "suits", name: "Suits", image: u(P.suitA, 800) },
   { id: "bandhgala", name: "Bandhgala", image: u(P.suitB, 800) },
-  { id: "kurta-sets", name: "Kurta sets", image: u(P.clothesB, 800) },
-  { id: "indo-western", name: "Indo-western", image: u(P.portrait, 800) },
-  { id: "groom-wear", name: "Groom wear", image: u(P.groomA, 800) },
+  { id: "kurta-sets", name: "Kurta sets", image: u(P.kurtaA, 800) },
+  { id: "indo-western", name: "Indo-western", image: u(P.indoC, 800) },
+  { id: "groom-wear", name: "Groom wear", image: u(P.SherwaniA, 800) },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -139,12 +142,12 @@ export const STYLES: StyleItem[] = [
 export type SignatureItem = { id: string; name: string; image: string };
 
 export const SIGNATURE: SignatureItem[] = [
-  { id: "ivory-zari-sherwani", name: "Ivory zari sherwani", image: u(P.groomB, 900) },
-  { id: "midnight-three-piece", name: "Midnight three-piece suit", image: u(P.suitA, 900) },
-  { id: "black-bandhgala", name: "Black bandhgala", image: u(P.suitB, 900) },
-  { id: "chikankari-kurta-set", name: "Chikankari kurta set", image: u(P.suitC, 900) },
-  { id: "indo-western-jacket-set", name: "Indo-western jacket set", image: u(P.portrait, 900) },
-  { id: "royal-groom-sherwani", name: "Royal groom sherwani", image: u(P.groomA, 900) },
+  { id: "ivory-zari-sherwani", name: "Ivory zari sherwani", image: u(P.indoA, 900) },
+  { id: "midnight-three-piece", name: "Midnight three-piece suit", image: u(P.suitE, 900) },
+  { id: "grey-bandhgala", name: "Royal grey bandhgala", image: u(P.suitH, 900) },
+  { id: "chikankari-kurta-set", name: "Chikankari kurta set", image: u(P.indoB, 900) },
+  { id: "indo-western-jacket-set", name: "Indo-western jacket set", image: u(P.indoC, 900) },
+  { id: "royal-groom-sherwani", name: "Royal groom sherwani", image: u(P.SherwaniA, 900) },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -178,19 +181,28 @@ export type RackItem = {
   name: string;
   category: RackCategory;
   front: string;
-  back: string;
+
 };
 
 export const RACK: RackItem[] = [
-  { id: "r1", name: "Ivory zari sherwani", category: "Sherwani", front: u(P.groomB, 700), back: u(P.groomA, 700) },
-  { id: "r2", name: "Champagne brocade sherwani", category: "Sherwani", front: u(P.groomA, 700), back: u(P.groomB, 700) },
-  { id: "r3", name: "Midnight three-piece suit", category: "Suits", front: u(P.suitA, 700), back: u(P.suitE, 700) },
-  { id: "r4", name: "Charcoal peak-lapel suit", category: "Suits", front: u(P.suitD, 700), back: u(P.suitF, 700) },
-  { id: "r5", name: "Black bandhgala", category: "Bandhgala", front: u(P.suitB, 700), back: u(P.suitG, 700) },
-  { id: "r6", name: "Chikankari kurta set", category: "Kurta sets", front: u(P.portrait, 700), back: u(P.fashion, 700) },
-  { id: "r7", name: "Indo-western jacket set", category: "Indo-western", front: u(P.suitC, 700), back: u(P.suitH, 700) },
-  { id: "r8", name: "Royal groom sherwani", category: "Groom wear", front: u(P.groomA, 700), back: u(P.groomB, 700) },
-  { id: "r9", name: "Pearl groom set", category: "Groom wear", front: u(P.suitE, 700), back: u(P.suitD, 700) },
+
+  { id: "r3", name: "Midnight three-piece suit", category: "Suits", front: u(P.suitA, 700) },
+  { id: "r4", name: "Charcoal peak-lapel suit", category: "Suits", front: u(P.suitB, 700) },
+  { id: "r12", name: "Midnight three-piece suit", category: "Suits", front: u(P.suitC, 700), },
+  { id: "r13", name: "Charcoal peak-lapel suit", category: "Suits", front: u(P.suitD, 700), },
+  { id: "r5", name: "Black bandhgala", category: "Bandhgala", front: u(P.suitH, 700) },
+  { id: "r14", name: "Black bandhgala", category: "Bandhgala", front: u(P.suitG, 700) },
+  { id: "r6", name: "Chikankari kurta set", category: "Kurta sets", front: u(P.kurtaA, 700) },
+  { id: "r15", name: "Chikankari kurta set", category: "Kurta sets", front: u(P.kurtaB, 700) },
+  { id: "r7", name: "Indo-western jacket set", category: "Indo-western", front: u(P.indoA, 700) },
+  { id: "r16", name: "Indo-western jacket set", category: "Indo-western", front: u(P.indoB, 700) },
+  { id: "r1", name: "Ivory zari sherwani", category: "Sherwani", front: u(P.indoC, 700) },
+  { id: "r2", name: "Champagne brocade sherwani", category: "Sherwani", front: u(P.SherwaniA, 700) },
+  { id: "r10", name: "Groom sherwani", category: "Sherwani", front: u(P.SherwaniB, 700) },
+  { id: "r8", name: "Royal groom sherwani", category: "Groom wear", front: u(P.groomA, 700) },
+  { id: "r9", name: "Pearl groom set", category: "Groom wear", front: u(P.groomB, 700) },
+
+
 ];
 
 export const FABRICS = ["Raw silk", "Velvet", "Jacquard", "Wool blend", "Linen blend"] as const;
@@ -213,12 +225,12 @@ export const SIZES = ["S", "M", "L", "XL", "XXL"] as const;
 export const FILM = {
   /** Swap for the real brand film (mp4). Placeholder sample clip for now. */
   url: publicAsset("videos/coat-video.mp4"),
-  poster: u(P.tailor, 1600),
+  poster: u(P.suitB, 1600),
 };
 
 export const FILM_COLUMNS = {
-  left: [P.suitA, P.groomB, P.suitD, P.portrait, P.suitG, P.clothesA].map((id) => u(id, 500)),
-  right: [P.groomA, P.suitB, P.fashion, P.suitE, P.suitH, P.clothesB].map((id) => u(id, 500)),
+  left: [P.suitB, P.suitC, P.suitA, P.suitF, P.suitG, P.suitH].map((id) => u(id, 500)),
+  right: [P.SherwaniA, P.SherwaniB, P.groomA, P.indoA, P.indoB, P.indoC].map((id) => u(id, 500)),
 };
 
 /* ------------------------------------------------------------------ */
@@ -240,7 +252,7 @@ export const REELS: ReelItem[] = [
   { id: "reel1", number: "Reel 01", duration: "0:18", seconds: 18, type: "Sherwani", title: "The zari fitting", tag: "Fitting day", image: u(P.groomB, 800) },
   { id: "reel2", number: "Reel 02", duration: "0:24", seconds: 24, type: "Suits", title: "Cut to your measure", tag: "Tailoring", image: u(P.suitA, 800) },
   { id: "reel3", number: "Reel 03", duration: "0:15", seconds: 15, type: "Bandhgala", title: "Button by button", tag: "Detail", image: u(P.suitB, 800) },
-  { id: "reel4", number: "Reel 04", duration: "0:21", seconds: 21, type: "Kurta sets", title: "Drape and fall", tag: "Fabric", image: u(P.portrait, 800) },
+  { id: "reel4", number: "Reel 04", duration: "0:21", seconds: 21, type: "Kurta sets", title: "Drape and fall", tag: "Fabric", image: u(P.indoB, 800) },
   { id: "reel5", number: "Reel 05", duration: "0:30", seconds: 30, type: "Groom wear", title: "The groom reveal", tag: "Big day", image: u(P.groomA, 800) },
 ];
 
@@ -258,9 +270,9 @@ export type GroomItem = {
 };
 
 export const GROOM: GroomItem[] = [
-  { id: "g1", name: "Ivory zari sherwani", fabric: "Raw silk", work: "Hand zari on collar and cuffs", tags: ["Custom fit"], image: u(P.groomB, 900) },
-  { id: "g2", name: "Champagne brocade sherwani", fabric: "Jacquard brocade", work: "Tonal thread work, covered buttons", tags: ["Custom fit", "Limited slots"], image: u(P.groomA, 900) },
-  { id: "g3", name: "Black velvet bandhgala set", fabric: "Velvet", work: "Gold button detail, satin lining", tags: ["Limited slots"], image: u(P.suitB, 900) },
-  { id: "g4", name: "Pearl indo-western set", fabric: "Silk blend", work: "Pearl buttons, draped cape", tags: ["Custom fit"], image: u(P.suitC, 900) },
-  { id: "g5", name: "Royal gold sherwani", fabric: "Silk jacquard", work: "Heavy embroidery, matching stole", tags: ["Limited slots", "Custom fit"], image: u(P.suitE, 900) },
+  { id: "g1", name: "Ivory zari sherwani", fabric: "Raw silk", work: "Hand zari on collar and cuffs", tags: ["Custom fit"], image: u(P.groomA, 900) },
+  { id: "g2", name: "Champagne brocade sherwani", fabric: "Jacquard brocade", work: "Tonal thread work, covered buttons", tags: ["Custom fit", "Limited slots"], image: u(P.SherwaniB, 900) },
+  { id: "g3", name: "Black velvet bandhgala set", fabric: "Velvet", work: "Gold button detail, satin lining", tags: ["Limited slots"], image: u(P.suitG, 900) },
+  { id: "g4", name: "Pearl indo-western set", fabric: "Silk blend", work: "Pearl buttons, draped cape", tags: ["Custom fit"], image: u(P.indoB, 900) },
+  { id: "g5", name: "Royal gold sherwani", fabric: "Silk jacquard", work: "Heavy embroidery, matching stole", tags: ["Limited slots", "Custom fit"], image: u(P.suitB, 900) },
 ];

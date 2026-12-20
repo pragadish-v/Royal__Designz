@@ -28,7 +28,6 @@ export function RackViewer({ items, index, onIndex, onClose }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
   const [dir, setDir] = useState<1 | -1>(1);
-  const [view, setView] = useState<"front" | "back">("front");
   const [fabric, setFabric] = useState<string | null>(null);
   const [colour, setColour] = useState<string | null>(null);
   const [sizeMode, setSizeMode] = useState<"size" | "custom">("size");
@@ -41,7 +40,6 @@ export function RackViewer({ items, index, onIndex, onClose }: Props) {
   const go = useCallback(
     (d: 1 | -1) => {
       setDir(d);
-      setView("front");
       onIndex((index + d + items.length) % items.length);
     },
     [index, items.length, onIndex],
@@ -155,12 +153,7 @@ export function RackViewer({ items, index, onIndex, onClose }: Props) {
                   aria-live="polite"
                 >
                   <div className="relative aspect-[3/4.3] w-full" style={{ clipPath: GARMENT_CLIP }}>
-                    <SafeImage src={item.front} alt={`${item.name}, front`} className="absolute inset-0" />
-                    <SafeImage
-                      src={item.back}
-                      alt={`${item.name}, back`}
-                      className={cn("absolute inset-0 transition-opacity duration-500", view === "back" ? "opacity-100" : "opacity-0")}
-                    />
+                    <SafeImage src={item.front} alt={item.name} className="absolute inset-0" />
                   </div>
                 </div>
               </div>
@@ -208,27 +201,6 @@ export function RackViewer({ items, index, onIndex, onClose }: Props) {
                 aria-hidden
               />
             </button>
-          </div>
-
-          {/* Front / Back */}
-          <div role="group" aria-label="View" className="relative mt-6 inline-flex rounded-full border border-ink/15 bg-beige/60 p-1">
-            {(["front", "back"] as const).map((v) => (
-              <button
-                key={v}
-                type="button"
-                aria-pressed={view === v}
-                onClick={() => setView(v)}
-                className={cn(
-                  "relative rounded-full px-6 py-2 text-sm capitalize transition-colors",
-                  view === v ? "text-ivory" : "text-ink/70 hover:text-ink",
-                )}
-              >
-                {view === v && (
-                  <motion.span layoutId="view-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 360, damping: 30 }} />
-                )}
-                <span className="relative">{v}</span>
-              </button>
-            ))}
           </div>
 
           {/* Customisation row */}

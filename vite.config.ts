@@ -2,8 +2,8 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
 
-export default defineConfig({
-  base: "/Royal__Designz/",
+export default defineConfig(({ mode }) => ({
+  base: mode === "development" ? "/" : "/Royal__Designz/",
   plugins: [react()],
   resolve: {
     alias: {
@@ -21,4 +21,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

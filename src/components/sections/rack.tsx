@@ -1,32 +1,24 @@
 import { useCallback, useMemo, useRef, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import { LayoutGroup, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/reveal";
 import { SafeImage } from "@/components/ui/safe-image";
 import { PRICE_LINE, RACK, RACK_CATEGORIES, type RackCategory, type RackItem } from "@/data";
+import { lockScroll } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 import { GARMENT_CLIP, HangerSvg } from "./rack-parts";
 import { RackViewer } from "./rack-viewer";
 
 type Filter = "All" | RackCategory;
 
-function Hanger({ item, index, onOpen }: { item: RackItem; index: number; onOpen: (el: HTMLElement) => void }) {
-  const reduce = useReducedMotion();
+function Hanger({ item, onOpen }: { item: RackItem; onOpen: (el: HTMLElement) => void }) {
   return (
-    <motion.li
-      layout="position"
-      initial={reduce ? false : { opacity: 0, x: 90 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={reduce ? { opacity: 0 } : { opacity: 0, x: -90, transition: { duration: 0.35 } }}
-      transition={{ type: "spring", stiffness: 240, damping: 28 }}
-      className="w-[148px] shrink-0 sm:w-[176px]"
-    >
+    <li className="w-[148px] shrink-0 sm:w-[176px]">
       <button
         type="button"
         onClick={(e) => onOpen(e.currentTarget)}
         aria-label={`${item.name}. ${PRICE_LINE}. Open details`}
-        className="hanger-sway group relative block w-full origin-top text-left"
-        style={{ animationDelay: `${(index % 5) * -1.1}s` }}
+        className="group relative block w-full origin-top text-left"
       >
         <div className="transition-transform duration-500 ease-out group-hover:-translate-y-3 group-focus-visible:-translate-y-3">
           <HangerSvg />
@@ -50,7 +42,7 @@ function Hanger({ item, index, onOpen }: { item: RackItem; index: number; onOpen
           <p className="mt-1 text-[12px] font-medium text-gold-deep">{PRICE_LINE}</p>
         </div>
       </button>
-    </motion.li>
+    </li>
   );
 }
 
@@ -81,6 +73,7 @@ export function Rack() {
   };
 
   const close = useCallback(() => {
+    lockScroll(false);
     setOpenIndex(null);
     window.setTimeout(() => triggerRef.current?.focus({ preventScroll: true }), 50);
   }, []);
@@ -176,11 +169,9 @@ export function Rack() {
             </div>
 
             <ul className="relative z-10 flex gap-5 px-6 pt-[24px] sm:gap-8" aria-label="Designs">
-              <AnimatePresence mode="popLayout" initial={false}>
-                {visible.map((item, i) => (
-                  <Hanger key={item.id} item={item} index={i} onOpen={(el) => openAt(i, el)} />
-                ))}
-              </AnimatePresence>
+              {visible.map((item, i) => (
+                <Hanger key={item.id} item={item} onOpen={(el) => openAt(i, el)} />
+              ))}
             </ul>
           </div>
         </div>
@@ -198,11 +189,9 @@ export function Rack() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {openIndex !== null && visible[openIndex] && (
-          <RackViewer items={visible} index={openIndex} onIndex={setOpenIndex} onClose={close} />
-        )}
-      </AnimatePresence>
+      {openIndex !== null && visible[openIndex] && (
+        <RackViewer items={visible} index={openIndex} onIndex={setOpenIndex} onClose={close} />
+      )}
     </section>
   );
 }
