@@ -122,7 +122,7 @@ export function RackViewer({ items, index, onIndex, onClose }: Props) {
         aria-modal="true"
         aria-label={`${item.name}, details`}
         data-lenis-prevent
-        className="relative z-10 grid max-h-[100svh] w-full max-w-5xl grid-cols-1 gap-0 overflow-y-auto overscroll-contain px-4 pb-8 pt-16 md:max-h-[92svh] md:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] md:items-center md:gap-10 md:overflow-y-auto md:px-8 md:pb-0 md:pt-0"
+        className="relative z-10 grid max-h-[100svh] w-full max-w-5xl grid-cols-1 gap-0 overflow-y-auto overscroll-contain px-4 pb-8 pt-16 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:max-h-[92svh] md:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] md:items-center md:gap-10 md:overflow-y-auto md:px-8 md:pb-0 md:pt-0"
       >
         {/* Close, top right */}
         <button
